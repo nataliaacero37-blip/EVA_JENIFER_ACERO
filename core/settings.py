@@ -61,6 +61,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'core.middleware.PermisosPorRolMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
 ]
 
 
@@ -105,19 +106,20 @@ WSGI_APPLICATION = 'core.wsgi.application'
 #        'NAME': BASE_DIR / 'db.sqlite3',
 #    }
 #}
-DATABASES = {
-   'default': {
+if config("DB_HOST", default=""):
+    DATABASES = {'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'bdchichabarber',
-       'USER': 'root',
-       'PASSWORD': '1234567',
-       'HOST': '127.0.0.1',
-       'PORT': '3306',
-      'OPTIONS': {
-        'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-       }
-   }
-}
+        'NAME': config("DB_NAME"),
+        'USER': config("DB_USER"),
+        'PASSWORD': config("DB_PASSWORD"),
+        'HOST': config("DB_HOST"),
+        'PORT': config("DB_PORT", default="3306"),
+    }}
+else:
+    DATABASES = {'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }}
        
 #DATABASES = {
     #'default' :{
@@ -151,6 +153,7 @@ USE_TZ = True
 # ======================================================
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 

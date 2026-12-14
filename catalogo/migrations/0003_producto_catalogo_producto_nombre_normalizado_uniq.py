@@ -7,9 +7,8 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('catalogo', '0002_initial'),
-    ]
-
+    ('catalogo', '0005_alter_categoria_options_alter_m...'),  # nombre completo real
+]
     operations = [
         migrations.AddConstraint(
             model_name='producto',
